@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Template MPI</title>
+<title>MPI Struktur Atom – Konfigurasi Elektron Teori Mekanika Kuantum</title>
 <style>
   /* ====== KONFIGURASI WARNA (boleh diubah sesuai tema materi) ====== */
   :root {
@@ -97,8 +97,18 @@
   .judul-topright { position: absolute; top: 24px; right: 30px; z-index: 6; display: flex; gap: 14px; }
   .img-deco { width: 170px; height: 170px; filter: drop-shadow(0 10px 15px rgba(255,255,255,0.2)); object-fit: contain; }
   #scr-menu .bg { background: linear-gradient(180deg, #FDF2E9, #F1FAEE); }
-  .menu-head { position: relative; z-index: 4; text-align: center; padding: 30px 20px 10px; }
+  .menu-head { position: relative; z-index: 8; text-align: center; padding: 24px 20px 12px; display:flex; flex-direction:column; align-items:center; }
   .menu-head h2 { font-size: 38px; margin: 0; color: var(--primary-tua); font-weight: 900; }
+  .menu-head p { margin: 8px 0 0; font-size: 16px; line-height: 1.35; }
+  .pedagogis-btn { display:inline-flex !important; visibility:visible !important; align-items:center; justify-content:center; margin:12px auto 0; padding:10px 18px; border:2px solid #B9D4EF; border-radius:999px; background:#EAF3FC; color:var(--primary-tua); font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; box-shadow:var(--bayang-kecil); position:relative; z-index:10; }
+  .pedagogis-btn:hover { background:#DCEBFA; transform:translateY(-1px); }
+  .kbc-card { display:block; flex:0 0 auto; margin:8px 0 4px; padding:18px 22px; border:2px solid #C9DFD2; border-left:7px solid var(--hijau-tua); border-radius:20px; background:linear-gradient(135deg,#F0FAF4,#F7FCF8); color:var(--tinta); font-size:17px; line-height:1.5; }
+  .kbc-card h4 { margin:0 0 10px; color:var(--hijau-tua); font-size:21px; font-weight:900; }
+  .kbc-card p { margin:8px 0; }
+  .kbc-ayat { margin:8px 0; padding:10px 14px; border-radius:12px; background:#fff; color:#174B37; font-family:serif; font-size:28px; text-align:center; line-height:1.7; }
+  .kbc-note { color:#36594A; }
+  .kbc-reflect { margin-top:10px !important; padding:10px 14px; border-radius:12px; background:#E3F3E9; font-weight:800; }
+  .belajar-kuis { margin-top:0; }
   .menu-cards { position: relative; z-index: 4; flex: 1; display: flex; gap: 30px; align-items: center; justify-content: center; padding: 20px 40px 40px; }
   .menu-card {
     width: 310px; height: 380px; border-radius: 40px; cursor: pointer; color: #fff;
@@ -269,7 +279,7 @@
   .referensi-note { background:var(--biru-muda); border-left:6px solid var(--primary); padding:12px 16px; border-radius:12px; font-size:16px; line-height:1.5; }
 
 /* =======================================================
-   LAB MAYA v2 — dapat disesuaikan guru pada LAB_CONFIG
+   LAB MAYA — simulasi konfigurasi elektron untuk pembelajaran kelas XI
    ======================================================= */
 .menu-cards.empat { gap:20px; padding:20px 30px 40px; }
 .menu-cards.empat .menu-card { width:265px; height:380px; gap:18px; padding:24px 14px; }
@@ -424,6 +434,7 @@ body.lab-portrait #scr-lab .lab-gap select{min-width:112px;font-size:13px;}
       <div class="menu-head">
         <h2>Mau melakukan apa hari ini?</h2>
         <p>Mulailah dari <b>Belajar</b>, lanjut ke <b>Lab Maya</b>, kemudian <b>Bermain</b>, dan uji dirimu di <b>Berlatih</b>.</p>
+        <button class="pedagogis-btn" data-sfx onclick="openModal('modal-pedagogis')">📖 Catatan Pedagogis untuk Pendidik</button>
       </div>
       <div class="menu-cards empat">
         <button class="menu-card mc-belajar" data-sfx onclick="startBelajar()">
@@ -479,7 +490,7 @@ body.lab-portrait #scr-lab .lab-gap select{min-width:112px;font-size:13px;}
       </nav>
       <div id="lab-content" class="lab-content" role="region" aria-live="polite"></div>
       <div class="lab-bottom">
-        <span>💡 Kerangka interaktif • model ilmiah perlu dilengkapi guru.</span>
+        <span>💡 Eksplorasi konsep konfigurasi elektron</span>
         <div class="lab-bottom-actions">
           <button class="lab-button secondary" data-sfx onclick="labTab('lkpd')">📝 Buka LKPD</button>
           <button class="lab-button primary" data-sfx onclick="labDownloadPDF()">⬇ Unduh LKPD PDF</button>
@@ -570,6 +581,24 @@ body.lab-portrait #scr-lab .lab-gap select{min-width:112px;font-size:13px;}
       </div>
     </div>
 
+    <div class="modal-bg" id="modal-pedagogis">
+      <div class="modal" style="width:980px;padding:32px 38px;max-height:88%;overflow:auto;">
+        <button class="tutup" data-sfx onclick="closeModal('modal-pedagogis')">✕</button>
+        <h3>Catatan Pedagogis untuk Pendidik</h3>
+        <p>Bagian ini merupakan panduan bagi guru, observer, atau penilai. Tidak menjadi materi tambahan yang harus dibaca siswa.</p>
+        <div class="pedagogis-grid">
+          <div class="pedagogis-item"><h4>1. Integrasi Kurikulum Berbasis Cinta (KBC)</h4>
+            <ul><li>Cinta Allah dan Rasul: mengagumi keteraturan ciptaan-Nya dengan sikap rendah hati.</li><li>Cinta ilmu: rasa ingin tahu, tekun mencari penjelasan, dan menghargai bukti.</li><li>Cinta diri dan sesama: percaya diri, saling membantu, dan menghargai pendapat.</li><li>Cinta lingkungan: menggunakan ilmu secara bertanggung jawab.</li><li>Cinta tanah air: mengembangkan ilmu untuk kemaslahatan masyarakat.</li></ul></div>
+          <div class="pedagogis-item"><h4>2. Pembelajaran Mendalam</h4>
+            <p><b>Berkesadaran:</b> siswa memahami tujuan, memantau proses, dan menyadari strategi belajarnya.</p><p><b>Bermakna:</b> konsep konfigurasi elektron dihubungkan dengan struktur atom dan keteraturan unsur.</p><p><b>Menggembirakan:</b> eksplorasi visual, simulasi, permainan, dan umpan balik positif.</p></div>
+          <div class="pedagogis-item"><h4>3. Pengalaman Belajar</h4>
+            <p><b>Memahami:</b> menu Belajar untuk membangun konsep orbital dan bilangan kuantum.</p><p><b>Mengaplikasi:</b> Lab Maya, LKPD, dan permainan untuk mencoba serta menggunakan konsep.</p><p><b>Merefleksi:</b> pertanyaan refleksi dan evaluasi untuk menilai pemahaman serta proses belajar.</p></div>
+          <div class="pedagogis-item"><h4>4. Bukti Keterlaksanaan</h4>
+            <p>Amati jawaban pemantik, catatan LKPD, ketepatan penggunaan konsep, diskusi, hasil latihan, dan refleksi siswa.</p><p class="pedagogis-small">Catatan: ayat Al-Qur’an digunakan sebagai penguatan nilai dan motivasi belajar, bukan sebagai dalil teknis yang menggantikan teori atau bukti ilmiah kimia.</p></div>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-bg" id="modal-ref">
       <div class="modal" style="width: 980px; padding: 34px 40px;">
         <button class="tutup" data-sfx onclick="closeModal('modal-ref')">✕</button>
@@ -594,16 +623,12 @@ body.lab-portrait #scr-lab .lab-gap select{min-width:112px;font-size:13px;}
    ############################################################## */
 
 /* ==================================================================
-   AREA EDIT GURU — TEMPLATE KOSONG LINTAS MATA PELAJARAN
-   ==================================================================
-   Mengubah MPI untuk materi baru:
-   1. Isi CONFIG (identitas mata pelajaran dan pengembang).
-   2. Tambahkan objek materi ke MATERI.
-   3. Tambahkan permainan ke dataBermain.
-   4. Tambahkan soal penilaian ke dtLatih.
-   5. Sesuaikan LAB_CONFIG dan fungsi hitungModelSimulasi().
-   6. Ganti ilustrasi/audio sesuai kebutuhan. Semua path opsional.
-   Jangan biarkan data kosong saat MPI digunakan peserta didik.
+   CATATAN PENGEMBANG — MPI STRUKTUR ATOM KELAS XI
+   Berkas ini merupakan media pembelajaran untuk materi Konfigurasi
+   Elektron Menurut Teori Mekanika Kuantum. Konfigurasi materi, Lab
+   Maya, permainan, latihan, referensi, dan identitas pengembang
+   telah disesuaikan untuk MPI ini. Perubahan lanjutan perlu diuji
+   pada seluruh menu sebelum diterbitkan kembali.
    ================================================================== */
 
 /* ============================================================
@@ -643,11 +668,11 @@ const CONFIG = {
     aset: [
       'OpenAI. (2026). ChatGPT. Layanan kecerdasan artifisial untuk pengembangan ilustrasi, elemen visual, dan desain media pembelajaran. Ketentuan Penggunaan OpenAI (Terms of Use). https://openai.com/policies/row-terms-of-use/',
 
-      '[PERLU DILENGKAPI] MyInstants. (2026). Efek suara (sound effect) yang digunakan pada media pembelajaran. Cantumkan hanya apabila aset audio yang digunakan benar-benar diperoleh dari MyInstants. https://www.myinstants.com/'
+      'Aset audio latar dan efek suara: enam berkas audio dipilih satu per satu melalui fitur pencarian pada platform Myinstants.com (https://www.myinstants.com/) sesuai kebutuhan MPI, meliputi musik latar (bgm), efek klik, jawaban benar, jawaban salah, transisi, dan bintang. Nama berkas kemudian disesuaikan dengan struktur pemanggilan audio pada media pembelajaran dan disimpan dalam folder asset/audio. Sumber platform: Myinstants.com. Judul asli dan nama pengunggah masing-masing audio tidak dicatat saat proses pengunduhan.'
     ],
 
     ai: [
-      'Ilustrasi dan gambar pada halaman muka serta halaman materi, bermain, dan berlatih direncanakan menggunakan ChatGPT.',
+      'Sebagian ilustrasi, elemen visual, dan penyusunan media dikembangkan dengan bantuan ChatGPT; hasilnya ditinjau dan disesuaikan oleh pengembang.',
 
       'Seluruh materi, soal, kunci jawaban, pembahasan, dan rancangan aktivitas pembelajaran disusun oleh pengembang dengan mengacu pada buku referensi.',
 
@@ -655,6 +680,20 @@ const CONFIG = {
     ]
   }
 };
+
+/* ============================================================
+   PENGUATAN NILAI KBC & PEMBELAJARAN MENDALAM
+   ============================================================ */
+function blokHikmah(teks){
+ return `<section class="kbc-card"><h4>🌱 Jendela Hikmah</h4>
+   <div class="kbc-ayat" lang="ar" dir="rtl">وَقُلْ رَبِّ زِدْنِي عِلْمًا</div>
+   <p><b>Artinya:</b> “Ya Tuhanku, tambahkanlah ilmu kepadaku.” (QS. Taha: 114)</p>
+   <p class="kbc-note">Belajar sains mengajak kita terus bertanya, mencari penjelasan, dan bersikap rendah hati terhadap ilmu.</p>
+   <p class="kbc-reflect">💭 Renungkan: ${teks}</p></section>`;
+}
+function blokNilaiSingkat(judul,isi){
+ return `<div class="kbc-card"><b>${judul}</b><p class="kbc-note">${isi}</p></div>`;
+}
 
 /* ============================================================
    MENU BELAJAR
@@ -1093,7 +1132,7 @@ const LAB_CONFIG = {
     'Setelah menyelesaikan LKPD, buka tab Evaluasi dan kerjakan lima soal untuk menguji pemahaman kalian.'
   ],
 
-  pengingat: 'Simulasi merupakan model konseptual pengisian elektron untuk unsur nomor atom 3–20 dan muatan ion 0 sampai +2. Jumlah elektron dihitung dari Z dikurangi muatan positif ion. Pengisian mengikuti urutan Aufbau 1s, 2s, 2p, 3s, 3p, dan 4s. Letak periode dan golongan ditentukan dari konfigurasi atom netral, bukan dari konfigurasi ion. Model ini tidak memvisualisasikan gerak elektron secara nyata. Catatan teknis: label DEMO pada panel simulasi merupakan teks tetap bawaan template; fungsi perhitungan model di bawah tetap menghasilkan keluaran berdasarkan parameter yang dipilih.',
+  pengingat: 'Simulasi merupakan model konseptual pengisian elektron untuk unsur nomor atom 3–20 dan muatan ion 0 sampai +2. Jumlah elektron dihitung dari Z dikurangi muatan positif ion. Pengisian mengikuti urutan Aufbau 1s, 2s, 2p, 3s, 3p, dan 4s. Letak periode dan golongan ditentukan dari konfigurasi atom netral, bukan dari konfigurasi ion. Model ini tidak memvisualisasikan gerak elektron secara nyata. Model dibatasi pada unsur Z = 3–20 dan kation bermuatan 1+ atau 2+ sebagai latihan perhitungan. Hasilnya merupakan model konseptual, bukan visualisasi gerak elektron.',
 
   simulasi: {
 
@@ -1104,7 +1143,7 @@ const LAB_CONFIG = {
     langkahA: 1,
     satuanA: '',
 
-    labelB: 'Muatan ion positif',
+    labelB: 'Muatan kation',
     minB: 0,
     maxB: 2,
     awalB: 0,
@@ -2165,6 +2204,7 @@ function renderBelajar(){
       <div class="belajar-teks-sisi">
         <h2>${m.judul}</h2>
         <div class="belajar-intro">${m.intro}</div>
+        ${blokHikmah(['Apa yang membuatmu ingin tahu lebih jauh tentang elektron?','Bagaimana model orbital membantumu memahami atom?','Mengapa kita perlu teliti saat menentukan bilangan kuantum?','Bagaimana kamu dapat membantu teman memahami konsep ini?','Apa hubungan keteraturan konfigurasi elektron dengan keteraturan alam?','Apa konsep yang paling bermakna bagimu hari ini?','Pengetahuan apa yang ingin kamu pelajari lebih lanjut?'][belajar.step] || 'Apa hal baru yang kamu pahami hari ini?')}
         <div class="belajar-isi">${m.isi}</div>
         ${kuisHTML}
       </div>
@@ -2209,6 +2249,7 @@ function renderBermain(){
   else if(game.t==='urut') initUrut(game);
   else if(game.t==='kumpul') initKumpul(game);
   else if(game.t==='sambung') initSambung(game);
+  document.getElementById('bermain-content').insertAdjacentHTML('beforeend',blokNilaiSingkat('🤝 Belajar dengan gembira dan saling menghargai','Tidak apa-apa jika belum langsung benar. Coba lagi dengan tekun, hargai proses, dan bantu teman yang membutuhkan.'));
 }
 /* ---- JODOH ---- */
 function initJodoh(game){
@@ -2377,6 +2418,7 @@ function renderBerlatih(){
   else if(q.t==='pg_kompleks') r_PG_Komp(c,q);
   else if(q.t==='drag_word') r_Drag(c,q);
   else if(q.t==='jodoh') r_JodohLatih(c,q);
+  c.insertAdjacentHTML('beforeend',blokNilaiSingkat('🌟 Refleksi diri','Apakah kamu sudah berusaha dengan jujur dan teliti? Jika masih keliru, bagian mana yang perlu kamu pelajari kembali?'));
   restoreFeedback(q);
 }
 function ulangiLatih(){ play('klik'); renderBerlatih(); }
@@ -2475,10 +2517,10 @@ document.querySelectorAll('.modal-bg').forEach(m=>{ m.addEventListener('click', 
 
 
 /* ================================================================
-   LAB MAYA — KERANGKA GENERIK, TIDAK MEMUAT MATERI MATA PELAJARAN
-   Semua keluaran model ilmiah menunggu implementasi guru.
+   LAB MAYA — SIMULASI KONSEP KONFIGURASI ELEKTRON
+   Model perhitungan disesuaikan dengan materi struktur atom kelas XI.
    ================================================================ */
-const LAB_STORE_PREFIX='template-mpi-guru-kosong-v1';
+const LAB_STORE_PREFIX='mpi-struktur-atom-kelas-xi-v2';
 const lab={tab:'prosedur',a:LAB_CONFIG.simulasi.awalA,b:LAB_CONFIG.simulasi.awalB,
   ran:false,last:null,records:[],notes:{hipotesis:'',analisis:'',kesimpulan:'',refleksi:''},
   evalAnswers:{},evalDone:false,evalResults:[],evalScore:0,stamp:''};
@@ -2516,22 +2558,22 @@ function labRender(){
   else if(lab.tab==='simulasi')labRenderSimulasi();
   else if(lab.tab==='lkpd')labRenderLKPD();
   else labRenderEvaluasi();
+  const labContent=document.getElementById('lab-content');
+  if(labContent) labContent.insertAdjacentHTML('beforeend',blokNilaiSingkat('🔎 Sikap ilmiah dan tanggung jawab','Amati dengan teliti, catat hasil secara jujur, dan gunakan fasilitas belajar dengan bertanggung jawab.'));
 }
 function labRenderProsedur(){
-  const steps=LAB_CONFIG.prosedur.length?LAB_CONFIG.prosedur.map((s,i)=>
-   `<li><span class="lab-num">${i+1}</span><span>${labEscape(s)}</span></li>`).join(''):
-   `<li><span class="lab-num">!</span><span>[Prosedur belum disusun. Jelaskan urutan penggunaan kontrol simulasi dan cara merekam data.]</span></li>`;
+  const steps=LAB_CONFIG.prosedur.map((s,i)=>
+   `<li><span class="lab-num">${i+1}</span><span>${labEscape(s)}</span></li>`).join('');
   document.getElementById('lab-content').innerHTML=`<div class="lab-proc-grid">
-    <section class="lab-panel"><span class="template-badge">TEMPLATE PRAKTIKUM</span>
+    <section class="lab-panel"><span class="template-badge">KEGIATAN EKSPLORASI</span>
       <h3>${labEscape(LAB_CONFIG.judul)}</h3><p><b>Tujuan:</b> ${labEscape(LAB_CONFIG.tujuan)}</p>
-      <h3 style="margin-top:20px;font-size:20px">📋 Prosedur</h3><ol class="lab-steps">${steps}</ol>
+      <h3 style="margin-top:20px;font-size:20px">📋 Langkah Kegiatan</h3><ol class="lab-steps">${steps}</ol>
     </section>
-    <section class="lab-panel"><h3>Petunjuk untuk Guru</h3>
-      <p>Isi <b>LAB_CONFIG.prosedur</b>, <b>LAB_CONFIG.tujuan</b>, pertanyaan LKPD, dan lima soal evaluasi.</p>
-      <div class="lab-tip"><b>Simulasi masih kerangka interaksi.</b><br>
-       Belum menggunakan hukum, data, atau model mata pelajaran tertentu.</div>
-      <p>${labEscape(LAB_CONFIG.pengingat)}</p>
-      <button class="lab-button primary" onclick="labTab('simulasi')">Lihat Kerangka Simulasi →</button>
+    <section class="lab-panel"><h3>📘 Memahami Model Simulasi</h3>
+      <p>Gunakan simulasi untuk menguji hubungan antara nomor atom, muatan ion, jumlah elektron, dan konfigurasi elektron.</p>
+      <div class="lab-tip"><b>Hal yang perlu diperhatikan</b><br>${labEscape(LAB_CONFIG.pengingat)}</div>
+      <p><b>Ingat:</b> hasil simulasi merupakan model perhitungan berdasarkan aturan Aufbau untuk unsur Z = 3–20, bukan gambaran gerak elektron secara nyata.</p>
+      <button class="lab-button primary" onclick="labTab('simulasi')">Mulai Eksplorasi →</button>
     </section></div>`;
 }
 function labSetParameter(key,v){
@@ -2560,27 +2602,27 @@ function labRenderSimulasi(){
  const s=LAB_CONFIG.simulasi;
  const bar=(v,min,max)=>Math.max(0,Math.min(100,100*(v-min)/Math.max(.001,max-min)));
  document.getElementById('lab-content').innerHTML=`<div class="lab-two">
-  <section class="lab-panel"><span class="template-badge">DEMO ANTARMUKA — BELUM ADA MODEL ILMIAH</span>
-    <h3>🎛️ Kerangka Simulasi Interaktif</h3>
-    <p>Geser parameter untuk menguji respons visual. Hubungan ilmiah belum didefinisikan.</p>
+  <section class="lab-panel"><span class="template-badge">SIMULASI KONSEP — KONFIGURASI ELEKTRON</span>
+    <h3>🎛️ Eksplorasi Konfigurasi Elektron</h3>
+    <p>Atur nomor atom dan muatan ion, lalu amati perubahan jumlah elektron serta konfigurasi elektronnya.</p>
     <div class="lab-svg-wrap" style="padding:23px 20px;min-height:225px">
       <p><b>${labEscape(s.labelA)}</b></p><div class="lab-demo-track"><div id="lab-bar-a" class="lab-demo-fill" style="width:${bar(lab.a,s.minA,s.maxA)}%"></div></div>
       <p><b>${labEscape(s.labelB)}</b></p><div class="lab-demo-track"><div id="lab-bar-b" class="lab-demo-fill" style="width:${bar(lab.b,s.minB,s.maxB)}%"></div></div>
-      <p class="lab-note">Visualisasi indikator parameter — bukan hasil percobaan sesungguhnya.</p>
+      <p class="lab-note">Indikator menunjukkan posisi nilai pada rentang kontrol. Hasil perhitungan ditampilkan pada panel hasil model.</p>
     </div>
-    <div class="lab-metric-grid"><div class="lab-metric"><span>Data dicatat</span><strong>${lab.records.length}</strong></div>
-      <div class="lab-metric"><span>Hasil model</span><strong style="font-size:15px">${lab.ran?labEscape(lab.last.nilai):'Belum dijalankan'}</strong></div></div>
+    <div class="lab-metric-grid"><div class="lab-metric"><span>Data pengamatan tersimpan</span><strong>${lab.records.length}</strong></div>
+      <div class="lab-metric"><span>Hasil perhitungan</span><strong style="font-size:15px">${lab.ran?labEscape(lab.last.nilai):'Klik Jalankan'}</strong></div></div>
   </section>
   <section class="lab-panel"><h3>⚙️ Atur Variabel</h3>
-    <p><b>${labEscape(s.labelA)}:</b> <span id="lab-read-a">${lab.a}${labEscape(s.satuanA)}</span></p>
-    <input style="width:100%;accent-color:#1976D2" aria-label="${labEscape(s.labelA)}" type="range" min="${s.minA}" max="${s.maxA}" step="${s.langkahA}" value="${lab.a}" oninput="labSetParameter('a',this.value)">
-    <p><b>${labEscape(s.labelB)}:</b> <span id="lab-read-b">${lab.b}${labEscape(s.satuanB)}</span></p>
-    <input style="width:100%;accent-color:#1976D2" aria-label="${labEscape(s.labelB)}" type="range" min="${s.minB}" max="${s.maxB}" step="${s.langkahB}" value="${lab.b}" oninput="labSetParameter('b',this.value)">
-    <div class="lab-tip" id="lab-model-status">${lab.ran?labEscape(lab.last.keterangan):'Klik Jalankan untuk mencoba antarmuka.'}</div>
+    <div class="lab-control"><label for="lab-range-a">${labEscape(s.labelA)}: <span id="lab-read-a">${lab.a+s.satuanA}</span></label>
+      <input id="lab-range-a" type="range" min="${s.minA}" max="${s.maxA}" step="${s.langkahA}" value="${lab.a}" oninput="labSetParameter('a',this.value)"></div>
+    <div class="lab-control"><label for="lab-range-b">${labEscape(s.labelB)}: <span id="lab-read-b">${lab.b+s.satuanB}</span></label>
+      <input id="lab-range-b" type="range" min="${s.minB}" max="${s.maxB}" step="${s.langkahB}" value="${lab.b}" oninput="labSetParameter('b',this.value)"></div>
+    <div class="lab-tip" id="lab-model-status">${lab.ran?labEscape(lab.last.keterangan):'Atur parameter, kemudian klik Jalankan untuk melihat hasil perhitungan.'}</div>
     <div class="lab-btnrow"><button class="lab-button primary" onclick="labRun()">▶ Jalankan</button>
       <button class="lab-button green" onclick="labRecord()">💾 Rekam ke LKPD</button>
       <button class="lab-button secondary" onclick="labReset()">↻ Reset</button></div>
-    <p class="lab-note">Guru perlu menyesuaikan <b>LAB_CONFIG.simulasi</b> dan <b>hitungModelSimulasi()</b> untuk setiap topik.</p>
+    <p class="lab-note">Model menghitung jumlah elektron (Z dikurangi muatan positif), konfigurasi elektron menurut urutan Aufbau, dan letak unsur berdasarkan konfigurasi atom netral.</p>
   </section></div>`;
 }
 function labNote(k,v){if(!(k in lab.notes))return;lab.notes[k]=v;labSave();}
@@ -2589,7 +2631,7 @@ function labRenderLKPD(){
  const keys=['hipotesis','analisis','kesimpulan','refleksi'];
  const titles={hipotesis:'Prediksi / Hipotesis',analisis:'Analisis Data',kesimpulan:'Kesimpulan',refleksi:'Refleksi'};
  const fields=keys.map(k=>`<div class="lab-field"><label for="lab-note-${k}">${titles[k]}</label>
-    <p class="lab-note">${labEscape(LAB_CONFIG.lkpd[k]||'[Isi pertanyaan LKPD di LAB_CONFIG]')}</p>
+    <p class="lab-note">${labEscape(LAB_CONFIG.lkpd[k]||'Tuliskan hasil pemikiranmu berdasarkan kegiatan eksplorasi.')}</p>
     <textarea id="lab-note-${k}" class="lab-area" rows="3" placeholder="Isi catatan siswa..." oninput="labNote('${k}',this.value)">${labEscape(lab.notes[k])}</textarea></div>`);
  const rows=lab.records.map((r,i)=>`<tr><td>${i+1}</td><td>${labEscape(r.waktu)}</td>
   <td>${labEscape(r.a)}</td><td>${labEscape(r.b)}</td><td>${labEscape(r.hasil)}</td>
@@ -2627,9 +2669,9 @@ function labEvalAnswerText(q,a){
 function labRenderEvaluasi(){
  if(!LAB_CONFIG.evaluasi.length){
   const labels=['Pilihan Ganda (1 jawaban)','Checkbox (beberapa jawaban)','Paragraf Rumpang','Pilihan Ganda (1 jawaban)','Checkbox (beberapa jawaban)'];
-  document.getElementById('lab-content').innerHTML=`<section class="lab-panel"><h3>✅ Kerangka Evaluasi — 5 Soal</h3>
-    <p class="lab-lead">Belum ada pertanyaan atau kunci jawaban. Isi <b>LAB_CONFIG.evaluasi</b> agar soal dapat dimainkan dan dinilai.</p>
-    <div class="lab-eval-grid">${labels.map((s,i)=>`<div class="lab-slot"><span class="template-badge">SOAL ${i+1}</span><br><strong>${s}</strong><p>[Pertanyaan, pilihan, kunci, dan pembahasan belum diisi]</p></div>`).join('')}</div></section>`;
+  document.getElementById('lab-content').innerHTML=`<section class="lab-panel"><h3>✅ Evaluasi</h3>
+    <p class="lab-lead">Soal evaluasi belum tersedia. Silakan hubungi guru untuk mendapatkan arahan.</p>
+    <div class="lab-eval-grid">${labels.map((s,i)=>`<div class="lab-slot"><span class="template-badge">SOAL ${i+1}</span><br><strong>${s}</strong><p>Soal ini belum ditampilkan.</p></div>`).join('')}</div></section>`;
   return;
  }
  const cards=LAB_CONFIG.evaluasi.map((q,i)=>{
@@ -2713,7 +2755,7 @@ function labDownloadPDF(){
  if(lab.evalDone&&LAB_CONFIG.evaluasi.length)
   add('NILAI EVALUASI: '+lab.evalScore+'/'+LAB_CONFIG.evaluasi.length+
       ' ('+Math.round(100*lab.evalScore/LAB_CONFIG.evaluasi.length)+'/100).');
- add('CATATAN: Template belum memuat model ilmiah; isi konten sesuai materi.');
+ add('CATATAN: Hasil simulasi merupakan model konseptual pengisian elektron menurut urutan Aufbau untuk unsur Z = 3–20.');
  const pages=[[]];let y=734;
  lines.forEach(l=>{const h=l.kind==='heading'?24:14;
   if(y-h<57){pages.push([]);y=734;}
