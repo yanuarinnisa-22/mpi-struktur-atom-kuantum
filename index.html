@@ -406,6 +406,204 @@ body.lab-portrait #scr-lab .lab-bottom .lab-button{font-size:12px;padding:10px 4
 body.lab-portrait #scr-lab .lab-eval-opt{font-size:14px;}
 body.lab-portrait #scr-lab .lab-gap select{min-width:112px;font-size:13px;}
 </style>
+
+<style id="mpi-bermain-responsive-fix">
+/* =========================================================
+   PENYEMPURNAAN MENU BERMAIN — RESPONSIF DAN ANTI-TUMPUK
+   Isi permainan dan penilaian tetap; yang disesuaikan hanya
+   alur tata letak, ruang gulir, dan ukuran elemen.
+   ========================================================= */
+#scr-bermain .content {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 2vh, 24px) clamp(14px, 3vw, 36px);
+  gap: 12px;
+  scrollbar-gutter: stable;
+}
+#scr-bermain .content > .center-col {
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  gap: 12px;
+}
+#scr-bermain .akt-instruksi {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 2px;
+  padding: clamp(10px, 1.6vh, 16px) clamp(12px, 2vw, 24px);
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#scr-bermain .feedback {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  font-size: clamp(15px, 1.55vw, 19px);
+  line-height: 1.4;
+}
+#scr-bermain .kbc-card {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2px 0 4px;
+}
+#scr-bermain .jodoh-wrap {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: auto;
+  align-items: stretch;
+  gap: clamp(10px, 2vw, 24px);
+  padding: 2px 0;
+}
+#scr-bermain .jodoh-kol {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.2vh, 12px);
+}
+#scr-bermain .pair-item {
+  box-sizing: border-box;
+  min-height: clamp(62px, 9.5vh, 78px);
+  padding: clamp(8px, 1.3vh, 12px) clamp(10px, 1.5vw, 18px);
+  gap: 10px;
+  border-radius: 18px;
+  font-size: clamp(14px, 1.55vw, 19px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#scr-bermain .pair-item img.img-pair {
+  width: clamp(34px, 4vw, 48px);
+  height: clamp(34px, 4vw, 48px);
+}
+#scr-bermain .scene-grid {
+  flex: 0 0 auto;
+  min-height: 260px;
+  gap: clamp(10px, 2vw, 20px);
+}
+#scr-bermain .obj-card {
+  min-height: 190px;
+  padding: clamp(10px, 1.6vw, 18px);
+  gap: 10px;
+  font-size: clamp(15px, 1.7vw, 20px);
+}
+#scr-bermain .obj-card img.img-obj {
+  max-width: 100%;
+  height: clamp(76px, 15vh, 120px);
+}
+#scr-bermain .kumpul-hud {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+#scr-bermain .kumpul-hud .hud-box {
+  padding: 7px 16px;
+  font-size: clamp(16px, 2vw, 20px);
+}
+#scr-bermain .kumpul-area {
+  flex: 0 0 auto;
+  min-height: clamp(230px, 42vh, 360px);
+}
+#scr-bermain .sambung-lirik {
+  flex: 0 0 auto;
+  padding: clamp(14px, 2vh, 22px);
+  font-size: clamp(18px, 2.2vw, 26px);
+}
+#scr-bermain .sambung-opsi {
+  flex: 0 0 auto;
+  margin-top: 8px;
+  gap: 10px;
+}
+#scr-bermain .sambung-btn {
+  padding: clamp(10px, 1.5vh, 16px) clamp(12px, 2vw, 22px);
+  font-size: clamp(16px, 1.9vw, 21px);
+}
+#scr-bermain .urut-item {
+  min-height: 58px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  gap: 10px;
+  font-size: clamp(15px, 1.7vw, 19px);
+}
+#scr-bermain .urut-item .num {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+#scr-bermain .urut-item .btn-kuning {
+  width: 38px;
+  height: 38px;
+}
+#scr-bermain .navbar {
+  flex: 0 0 76px;
+  height: 76px;
+  min-height: 76px;
+  padding: 0 clamp(12px, 2.5vw, 28px);
+}
+#scr-bermain .nav-btn {
+  min-width: clamp(125px, 16vw, 185px);
+  height: 48px;
+  padding: 0 clamp(12px, 2vw, 24px);
+  font-size: clamp(14px, 1.5vw, 17px);
+}
+@media (max-height: 700px) {
+  #scr-bermain .topbar {
+    height: 66px;
+    flex-basis: 66px;
+    min-height: 66px;
+  }
+  #scr-bermain .content {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  #scr-bermain .jodoh-wrap {
+    gap: 10px;
+  }
+  #scr-bermain .pair-item {
+    min-height: 58px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  #scr-bermain .navbar {
+    flex-basis: 66px;
+    height: 66px;
+    min-height: 66px;
+  }
+}
+@media (max-width: 760px) {
+  #scr-bermain .jodoh-wrap {
+    gap: 8px;
+  }
+  #scr-bermain .pair-item {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13px;
+  }
+  #scr-bermain .pair-item img.img-pair {
+    width: 30px;
+    height: 30px;
+  }
+  #scr-bermain .scene-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  #scr-bermain .kbc-card {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="viewport">
